@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* Container */
+.container {
+    text-align: center;
+    position: relative;
+}
+
+/* Heart */
+.heart {
+    position: relative;
+    width: 100px;
+    height: 90px;
+    background: red;
+    transform: rotate(-45deg);
+    animation: pop 1s ease forwards;
+    margin: auto;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 90px;
+    background: red;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -45px;
+    left: 0;
+}
+
+.heart::after {
+    left: 45px;
+    top: 0;
+}
+
+/* Heart Animation */
+@keyframes pop {
+    0% {
+        transform: scale(0) rotate(-45deg);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1) rotate(-45deg);
+        opacity: 1;
+    }
+}
+
+/* Text */
+.text {
+    margin-top: 30px;
+    font-size: 22px;
+    color: white;
+    opacity: 0;
+    animation: showText 1s ease forwards;
+    animation-delay: 1s;
+}
+
+@keyframes showText {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Flower */
+.flower {
+    position: absolute;
+    bottom: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 70px;
+    animation: grow 2s ease forwards;
+    animation-delay: 2s;
+    opacity: 0;
+}
+
+@keyframes grow {
+    from {
+        bottom: -100px;
+        opacity: 0;
+        transform: translateX(-50%) scale(0);
+    }
+    to {
+        bottom: 50px;
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+}
+
+/* Floating Hearts */
+.floating-heart {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Heart -->
+    <div class="heart"></div>
+
+    <!-- Message -->
+    <div class="text">
+        ❤️ I Love You ❤️ <br>
+        Happy Heart's Day!
+    </div>
+
+    <!-- Flower -->
+    <div class="flower">🌸</div>
+
+</div>
+
+<script>
+// Floating Hearts Generator
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("floating-heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
